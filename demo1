@@ -6,14 +6,16 @@ pipeline {
                 checkout scm
             }
         }
-        stage('Compile') {
+        stage('Create Build Folder') {
             steps {
-                bat 'echo Compiling source code...'
+                // 'if not exist' prevents the build from failing if the folder is already there
+                bat 'if not exist build mkdir build'
             }
         }
-        stage('Success Message') {
+        stage('Copy Files') {
             steps {
-                bat 'echo Build Successful!'
+                // Copies the Jenkinsfile into the build folder as a test
+                bat 'copy Jenkinsfile build\\'
             }
         }
     }
